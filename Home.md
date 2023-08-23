@@ -80,7 +80,7 @@
   <li>A large amount of SAP Customer Data Cloud projects developed by SAP have poor code quality with bad formatting. </li>
   <li>It becomes hard to maintain features developed with JavaScript that have some degree of complexity</li>
   <li>It’s not possible to have version control for SAP Customer Data Cloud many configurations</li>
-  <li>For first release, involve customers that want to improve the code quality and organization (Nestlé, KulturPass)</li>
+  <li>For first release, involve customers that want to improve the code quality and organization</li>
 </ul>
 
 <p>More info about SAP Customer Data Cloud:<span> </span>
