@@ -83,9 +83,7 @@
   <li>It’s not possible to have version control for SAP Customer Data Cloud many configurations</li>
   <li>For first release, involve customers that want to improve the code quality and organization (Nestlé, KulturPass)</li>
 </ul>
-<p>In this project we should adapt as much as possible the Quality Framework :<span> </span>
-  <a href="https://wiki.one.int.sap/wiki/pages/viewpage.action?pageId=2866321007">C/4 Commerce Quality Framework</a>
-</p>
+
 <p>More info about SAP Customer Data Cloud:<span> </span>
   <a class="external-link" href="https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/2da86a02352940de9e0946bc7f1b4e53/4d83300f0ac949828f9604a8abb44065.html?locale=en-US&amp;state=DRAFT" rel="nofollow" style="text-align: left;">https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/2da86a02352940de9e0946bc7f1b4e53/4d83300f0ac949828f9604a8abb44065.html?locale=en-US&amp;state=DRAFT</a>
 </p>
