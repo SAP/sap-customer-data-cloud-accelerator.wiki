@@ -67,9 +67,8 @@
   </li>
 </ul>
 <p>
-  <ac:image>
-    <ri:attachment ri:filename="image-2023-6-21_18-9-20.png"/>
-  </ac:image>
+<img width="1680" alt="image-2023-6-21_18-9-20" src="https://github.com/SAP/sap-customer-data-cloud-accelerator/assets/92848022/a67c0aed-e17f-4fb6-9c0a-d645963312af">
+
 </p>
 <p>
   <br/>
