@@ -36,7 +36,7 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
 3. ## build
 > This operation will process the files for each site and each feature that exist on _src_ folder and bundles them in a way to be prepared to be sent to the Cloud Data Customer console. These processed files are stored in the _build_ folder that contains the same folder structure as the _src_ folder
 4. ## deploy 
-> This operation will process the files for each site and each feature that exist on _build_ folder and send its data to the Cloud Data Customer console using its REST API.
+> This operation will run the `build` command and then process the files for each site and each feature that exist on _build_ folder and send its data to the Cloud Data Customer console using its REST API.
 5. ## start
 > This operation will start a local development server. This server will execute the content of the _cdc-initializer/preview_ folder to render the content of the _build_ folder. This will allow local development manual testing before deploying the data to the Customer Data Cloud's console
 6. ## test
