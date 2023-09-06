@@ -31,13 +31,13 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
   It creates a _src_ folder and one to many subfolders named with the site domain. Inside the subfolders is also created a folder for each feature that will have files containing feature related data.
   This feature will only work if the _src_ folder do not exists, otherwise it will show an error saying that data already exists and to use the _reset_ operation to start from scratch
   These files in _src_ folder are the ones to work with by the user.
-2. ## reset
+## reset
 > This operation will recursively delete the _src_ folder and execute the _init_ operation.
-3. ## build
+## build
 > This operation will process the files for each site and each feature that exist on _src_ folder and bundles them in a way to be prepared to be sent to the Cloud Data Customer console. These processed files are stored in the _build_ folder that contains the same folder structure as the _src_ folder
-4. ## deploy 
+## deploy 
 > This operation will run the _build_ command and then process the files for each site and each feature that exist on _build_ folder and send its data to the Cloud Data Customer console using its REST API.
-5. ## start
+## start
 > This operation will start a local development server. This server will execute the content of the _cdc-initializer/preview_ folder to render the content of the _build_ folder. This will allow local development manual testing before deploying the data to the Customer Data Cloud's console
-6. ## test
+## test
 > This operation will execute the unit tests implemented for each feature implemented on Customer Data Cloud accelerator
