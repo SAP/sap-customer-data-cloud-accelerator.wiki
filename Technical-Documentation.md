@@ -54,7 +54,8 @@ The following image shows the schema related data on Customer Data Cloud console
 // TODO: insert image
 
 #### build
-During this operation the schema files are simply copied from the `src` folder to the `build` folder maintaining the folder structure. There is no need to perform any transformation on the files
+During this operation the schema files are simply copied from the `src` folder to the `build` folder, maintaining the folder structure.  
+There is no need to perform any transformation on the files
 
 #### deploy
 During this operation the schema files are read and its content sent to Customer Data Cloud console using its REST API.
