@@ -51,7 +51,7 @@ This feature allows a user to change a site's schema related data.
 During this operation the schema related data is obtained from a site and stored on different files on folder `src/<site-domain>/Schema`.
 The files are called data.json, which contains the data schema related data; profile.json, which contains the profile schema related data; and subscriber.json, which contains the subscriber schema related data.  
 The following image shows the schema related data on Customer Data Cloud console:  
-// TODO: insert image
+![Accounts Schema Editor](docs/wiki/assets/technical-documentation/accountsSchemaEditor.png)
 
 #### build
 During this operation the schema files are simply copied from the `src` folder to the `build` folder, maintaining the folder structure.  
