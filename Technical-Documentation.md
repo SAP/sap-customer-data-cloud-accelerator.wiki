@@ -60,3 +60,17 @@ There is no need to perform any transformation on the files
 
 #### deploy
 During this operation the schema files are read and its content sent to Customer Data Cloud console using its REST API.
+
+### Policies
+This feature allows a user to manage a site's policy-related data.
+
+#### init
+During this operation the Plicies are obtained from a site and stored on different files on folder `src/<site-domain>/Policies`.
+The files are called policies.json, which contains the policies policy-related data. 
+
+#### build
+During this operation the policies files are simply copied from the `src` folder to the `build` folder, maintaining the folder structure.  
+There is no need to perform any transformation on the files
+
+#### deploy
+During this operation the policies files are read and its content sent to Customer Data Cloud console using its REST API.
