@@ -75,3 +75,18 @@ There is no need to perform any transformation on the files
 
 #### deploy
 During this operation the policies files are read and its content sent to Customer Data Cloud console using its REST API.
+
+
+###WebSdk
+This feature allows a user to manage the webSdk data.
+
+#### init
+During this operation the webSdk related data is obtained from a site and stored on a different file on the folder `src/<site-domain>/WebSdk`.
+The files are called webSdk.json, which contains the data webSdk related data; 
+
+#### build
+During this operation the webSdk files are simply copied from the `src` folder to the `build` folder, maintaining the folder structure.
+There is no need to perform any transformation on the files
+
+#### deploy
+During this operation the webSdk files are read and it's content is sent to the Costumer Data Cloud console using it's REST API.
