@@ -9,6 +9,7 @@ Before any new PR is done, a test case should run following the steps described 
 7. Check if features look okay in the preview and without errors in the console
 8. `$ npm run deploy`
 9. Validate if configurations on /build were correctly sent to CDC
+10. Check the PR build result on jenkins
 
 # Development environment preparation
 
