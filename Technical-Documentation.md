@@ -77,7 +77,7 @@ There is no need to perform any transformation on the files
 During this operation the policies files are read and its content sent to Customer Data Cloud console using its REST API.
 
 
-###WebSdk
+### WebSdk
 This feature allows a user to manage the webSdk data.
 
 #### init
