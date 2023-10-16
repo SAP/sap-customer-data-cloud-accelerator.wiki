@@ -46,6 +46,9 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
 # Architecture
 
 ## Features
+There are two kind of features: partner features, which executes on partner level; site features, which executes on site level.
+The working directory structure can be seen on the next image, where all the files ....
+
 ### Schema
 This feature allows a user to change a site's schema related data.
 #### init
