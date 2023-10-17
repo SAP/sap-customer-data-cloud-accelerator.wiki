@@ -67,7 +67,7 @@ During this operation the schema files are simply copied from the `src` director
 There is no need to perform any transformation on the files
 
 ##### deploy
-During this operation the schema files are read and its content sent to Customer Data Cloud console using its REST API.
+During this operation the schema files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
 
 #### Policies
 This feature allows a user to manage a site's policy-related data.
@@ -76,12 +76,15 @@ This feature allows a user to manage a site's policy-related data.
 During this operation the Policies are obtained from a site and stored on different files on directory `src/<partner-name>/Sites/<site-domain>/Policies`.
 The files are called policies.json, which contains the policies policy-related data. 
 
+##### reset
+During this operation the Policies directory, of all sites that are configured on the configuration file, will be refreshed with the policies data of the sites. More detailed the Policies directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
+
 ##### build
 During this operation the policies files are simply copied from the `src` directory to the `build` directory, maintaining the directory structure.  
 There is no need to perform any transformation on the files
 
 ##### deploy
-During this operation the policies files are read and its content sent to Customer Data Cloud console using its REST API.
+During this operation the policies files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
 
 
 #### WebSdk
@@ -91,9 +94,29 @@ This feature allows a user to manage the webSdk data.
 During this operation the webSdk related data is obtained from a site and stored on a different file on the directory `src/<partner-name>/Sites/<site-domain>/WebSdk`.
 The files are called webSdk.json, which contains the data webSdk related data; 
 
+##### reset
+During this operation the WebSdk directory, of all sites that are configured on the configuration file, will be refreshed with the webSdk data of the sites. More detailed the WebSdk directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
+
 ##### build
 During this operation the webSdk files are simply copied from the `src` directory to the `build` directory, maintaining the directory structure.
 There is no need to perform any transformation on the files
 
 ##### deploy
-During this operation the webSdk files are read and it's content is sent to the Costumer Data Cloud console using it's REST API.
+During this operation the webSdk files are read from the build directory and it's content is sent to the Costumer Data Cloud console using it's REST API.
+
+#### WebScreenSets
+This feature allows a user to change a site's web screen sets related data.
+##### init
+During this operation the web screen sets related data is obtained from a site and stored on different files on directory `src/<partner-name>/Sites/<site-domain>/WebScreenSets`.
+A subdirectory is created for each web screen set with the same name as the web screen set. The files are called <webScreenSet>.js, which contains the javascript code of the web screen set; <webScreenSet>.default.css, which contains the style sheets code of the web screen set.
+The following image shows the web screen set related data on Customer Data Cloud console:
+    
+TODO Add images
+
+##### reset
+During this operation the WebScreenSets directory, of all sites that are configured on the configuration file, will be refreshed with the web screen set data of the sites. More detailed the WebScreenSets directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
+
+##### build
+
+##### deploy
+During this operation the web screen set files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
