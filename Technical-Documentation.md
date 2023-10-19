@@ -45,6 +45,7 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
 
 # Architecture
 The working directory structure can be seen on the next image:
+
 ![Directory Structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/directoryStructure.png)
 
 ## Features
@@ -125,19 +126,21 @@ During this operation the web screen set files that exists on the src directory 
 During this operation the web screen set files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
 
 #### EmailTemplates
-This feature allows a user to change a site's email templates related data. NOT FINISHED
+This feature allows a user to change a site's email templates related data.
 ##### init
 During this operation the email templates related data is obtained from a site and stored on different files on directory `src/<partner-name>/Sites/<site-domain>/EmailTemplates`.
-A subdirectory is created for each web screen set with the same name as the web screen set. The files are called <webScreenSet>.js, which contains the javascript code of the web screen set; <webScreenSet>.default.css, which contains the style sheets code of the web screen set.
-The following image shows the web screen set related data on Customer Data Cloud console:
+Two subdirectories are created for each email template: 
+* locales - will contain several subdirectories, one for each email template, each one containing one or more translation files. The filename's pattern is <locale>.json TODO Explain content
+* templates - will contain one or more template files. The filename's pattern is <emailTemplateName>.html TODO Explain content 
+The following image shows the email templates related data on Customer Data Cloud console:
     
-TODO Add images
+TODO Add image
 
 ##### reset
-During this operation the WebScreenSets directory, of all sites that are configured on the configuration file, will be refreshed with the web screen set data of the sites. More detailed the WebScreenSets directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
+During this operation the EmailTemplates directory, of all sites that are configured on the configuration file, will be refreshed with the email templates data of the sites. More detailed the EmailTemplates directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
 ##### build
-During this operation the web screen set files that exists on the src directory are processed and bundled together in the build directory. The src directory can have several files, more than the initially created during the init operation. For example if the user want to customize the css code, instead of changing the <webScreenSet>.default.css, he should create a new file <webScreenSet>.custom.css and during the build operation these files will be merged into a single file called <webScreenSet>.css. The same can happen with the javascript files, instead of adding lots of code into a single file, we can write the code in several modules, a file can import code from other files and during the build operation these files will be merged into a single file called <webScreenSet>.js.
+During this operation the email templates files that exists on the src directory are processed and bundled together in the build directory. 
 
 ##### deploy
-During this operation the web screen set files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
+During this operation the email templates' files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
