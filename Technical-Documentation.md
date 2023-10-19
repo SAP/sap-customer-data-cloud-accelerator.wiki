@@ -44,7 +44,9 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
   This operation will execute the unit tests implemented for each feature implemented on Customer Data Cloud accelerator
 
 # Architecture
-The working directory structure can be seen on the next image <TODO commit image>
+The working directory structure can be seen on the next image:
+![Directory Structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/directoryStructure.png)
+
 ## Features
 There are two kind of features: partner features, which executes on partner level and site features, which executes on site level.
 The next chapter will describe the site features.
@@ -111,7 +113,7 @@ During this operation the web screen sets related data is obtained from a site a
 A subdirectory is created for each web screen set with the same name as the web screen set. The files are called <webScreenSet>.js, which contains the javascript code of the web screen set; <webScreenSet>.default.css, which contains the style sheets code of the web screen set.
 The following image shows the web screen set related data on Customer Data Cloud console:
     
-TODO Add images
+![Web Screen Sets Editor](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/webScreeenSetJavascript.png)
 
 ##### reset
 During this operation the WebScreenSets directory, of all sites that are configured on the configuration file, will be refreshed with the web screen set data of the sites. More detailed the WebScreenSets directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
