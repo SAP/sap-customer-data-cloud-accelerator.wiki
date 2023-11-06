@@ -131,10 +131,18 @@ This feature allows a user to change a site's email templates related data.
 During this operation the email templates related data is obtained from a site and stored on different files on directory `src/<partner-name>/Sites/<site-domain>/EmailTemplates`.
 Two subdirectories are created for each email template: 
 * locales - will contain several subdirectories, one for each email template, each one containing one or more translation files. The filename's pattern is <locale>.json TODO Explain content
+
+The following image shows the project structure of the locales subdirectory:
+![Locales project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailLocalesProjectStructureSrc.png)
+
 * templates - will contain one or more template files. The filename's pattern is <emailTemplateName>.html TODO Explain content 
+
+The following image shows the project structure of the templates subdirectory:
+![Templates project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailTemplatesProjectStructureSrc.png)
+
 The following image shows the email templates related data on Customer Data Cloud console:
     
-TODO Add image
+![Email templates on Customer data cloud](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailTemplatesOnCdc.png)
 
 ##### reset
 During this operation the EmailTemplates directory, of all sites that are configured on the configuration file, will be refreshed with the email templates data of the sites. More detailed the EmailTemplates directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
