@@ -187,3 +187,10 @@ During this operation the email templates' files are read from the build directo
 ## Preview
 
 The preview mode is a feature of the accelerator tool that allows the users to see the changes in the local environment, without the need to deploy the data to the Customer data cloud console.
+
+To make it available execute the following command:
+    npm run start
+This will start an NGINX server that will load the local files stored in the `build` directory.
+The following image shows the preview menu options:
+
+![Preview menu](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/previewMenu.png)
