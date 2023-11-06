@@ -183,3 +183,7 @@ The translation is done using the `mustache` dependency, for more details about 
 
 ##### deploy
 During this operation the email templates' files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
+
+## Preview
+
+The preview mode is a feature of the accelerator tool that allows the users to see the changes in the local environment, without the need to deploy the data to the Customer data cloud console.
