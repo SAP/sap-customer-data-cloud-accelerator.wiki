@@ -128,14 +128,14 @@ During this operation the web screen set files are read from the build directory
 #### EmailTemplates
 This feature allows a user to change a site's email templates related data.
 ##### init
-During this operation the email templates related data is obtained from a site and stored on different files on directory `src/<partner-name>/Sites/<site-domain>/EmailTemplates`.
+During this operation the email templates related data is obtained from a site and stored in different files in directory `src/<partner-name>/Sites/<site-domain>/EmailTemplates`.
 Two subdirectories are created for each email template: 
 * locales - will contain several subdirectories, one for each email template, each one containing one or more translation files. The filename's pattern is `<locale>.json`.
 
 The following image shows the project structure of the locales subdirectory:
 ![Locales project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailLocalesProjectStructureSrc.png)
 
-* templates - will contain one or more template files. The filename's pattern is <emailTemplateName>.html.
+* templates - will contain one or more template files. The filename's pattern is `<emailTemplateName>.html`.
 
 The following image shows the project structure of the templates subdirectory:
 ![Templates project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailTemplatesProjectStructureSrc.png)
