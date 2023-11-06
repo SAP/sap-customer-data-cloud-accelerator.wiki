@@ -130,12 +130,12 @@ This feature allows a user to change a site's email templates related data.
 ##### init
 During this operation the email templates related data is obtained from a site and stored on different files on directory `src/<partner-name>/Sites/<site-domain>/EmailTemplates`.
 Two subdirectories are created for each email template: 
-* locales - will contain several subdirectories, one for each email template, each one containing one or more translation files. The filename's pattern is <locale>.json TODO Explain content
+* locales - will contain several subdirectories, one for each email template, each one containing one or more translation files. The filename's pattern is `<locale>.json`.
 
 The following image shows the project structure of the locales subdirectory:
 ![Locales project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailLocalesProjectStructureSrc.png)
 
-* templates - will contain one or more template files. The filename's pattern is <emailTemplateName>.html TODO Explain content 
+* templates - will contain one or more template files. The filename's pattern is <emailTemplateName>.html.
 
 The following image shows the project structure of the templates subdirectory:
 ![Templates project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailTemplatesProjectStructureSrc.png)
@@ -145,10 +145,41 @@ The following image shows the email templates related data on Customer Data Clou
 ![Email templates on Customer data cloud](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailTemplatesOnCdc.png)
 
 ##### reset
-During this operation the EmailTemplates directory, of all sites that are configured on the configuration file, will be refreshed with the email templates data of the sites. More detailed the EmailTemplates directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
+During this operation the `EmailTemplates` directory, of all sites that are configured on the configuration file, will be refreshed with the email templates data of the sites. More detailed the `EmailTemplates` directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
 ##### build
-During this operation the email templates files that exists on the src directory are processed and bundled together in the build directory. 
+During this operation the email templates files that exists on the `src` directory are processed and bundled together in the `build` directory. 
+
+Two subdirectories are processed, during the build operation, for each email template: 
+* locales - which contain several subdirectories, one for each email template, each one containing one or more translation files.
+
+The locale's files contains an JSON object with all the keys translated to the language of the file.
+For example:
+`{`
+    `"FROM": "Someone <address@domain.com>",`
+    `"SUBJECT": "Welcome",`
+    `"GREETING": "Hi",`
+    `"BYE": "Best regards",`
+`}`
+This means that each occurrence of the following template message `FROM`, in the email template, will be replaced with the string `Someone <address@domain.com>` and its content stored in the directory `build/<partner-name>/Sites/<site-domain>/EmailTemplates/<templateName>` on the file `<templateName>-<locale>.html`. A file will be generated per each locale of the email template with its content already translated.
+
+The following image shows the project structure of the build subdirectory and the email template files:
+![Build directory project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailLocalesProjectStructureBuild.png)
+
+* templates - will contain one or more template files.
+
+The templates' files contains an HTML string with all the email template content.
+For example:
+`...`
+`<td align="left"`
+  `style="font-family: Arial,sans-serif;color: #60646c;text-align: left;font-size: 15px;">`
+  `{{GREETING}}<br /><br />`
+  `{{BYE}},<br />`
+`</td>`
+`...`
+This means that each occurrence of the template message `{{GREETING}}`, will be replaced with the string `Hi` for the specific locale, in this case `en`.
+
+The translation is done using the `mustache` dependency, for more details about the templates configuration see its [documentation page](https://www.npmjs.com/package/mustache). 
 
 ##### deploy
 During this operation the email templates' files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
