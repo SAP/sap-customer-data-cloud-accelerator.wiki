@@ -190,7 +190,13 @@ The preview mode is a feature of the accelerator tool that allows the users to s
 
 To make it available execute the following command:
     npm run start
-This will start an NGINX server that will load the local files stored in the `build` directory.
+This will start an NGINX server that will execute a build operation to generate the local files stored in the `build` directory and then loads them in a browser window.
+
+### Menu
 The following image shows the preview menu options:
 
-![Preview menu](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/previewMenu.png)
+![Preview menu](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/preview/previewMenu.png)
+
+The menu contains 6 entries that will be described in the next sections.
+
+#### Site selector
