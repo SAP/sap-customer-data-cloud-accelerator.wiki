@@ -206,6 +206,7 @@ The menu contains 6 entries that will be described in the next sections.
 #### Site selector
 The site selector list is populated with the data present on the configuration file **cdc-accelerator.json**, more specifically, in the source section.
 Selecting a site will reload the page to load the web screen sets and email templates from that site.
+
 The following image shows the selector expanded:
 
 ![Site selector](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/preview/previewApiKeySelector.png)
@@ -213,6 +214,7 @@ The following image shows the selector expanded:
 
 #### WebScreenSets
 The WebScreenSets entry can be expanded to show all the site's web screen sets. Each web screen set can also be expanded to show all of its web screens. When clicking on a web screen its content is loaded in the right side of the page and the user can interact with the web screen to test its functionality.
+
 The following image shows the entry WebScreenSets expanded:
 
 ![WebScreenSets](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/preview/previewWebScreenSet.png)
@@ -220,6 +222,7 @@ The following image shows the entry WebScreenSets expanded:
 
 #### EmailTemplates
 The EmailTemplates entry can be expanded to show all the site's email templates. Each email template can also be expanded to show all of its locales. When clicking on a locale the email template is loaded in the right side of the page, with the specific locale and the user can interact with the email template to test its functionality.
+
 The following image shows the entry EmailTemplates expanded:
 
 ![EmailTemplates](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/preview/previewEmailTemplate.png)
