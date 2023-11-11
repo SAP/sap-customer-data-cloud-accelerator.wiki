@@ -186,13 +186,15 @@ During this operation the email templates' files are read from the build directo
 
 ## Preview
 
-The preview mode is a feature of the accelerator tool that allows the users to see the changes in the local environment, without the need to deploy the data to the Customer data cloud console.
+The preview mode is a feature of the accelerator tool that allows the users to see and test the changes in the local environment, without the need to deploy the data to the customer data cloud console.
 
 To make it available execute the following command:
     npm run start
 This will start an NGINX server that will execute a build operation to generate the local files stored in the `build` directory and then loads them in a browser window.
+To stop the server press the keyboard keys `ctrl + c`.
 
 ### Menu
+The menu can be used to navigate on the preview page. Alternatively, the user can change the url to navigate directly to a web screen set or email template and the menu will exapnd automatically to show the pretended resource.
 The following image shows the preview menu options:
 
 ![Preview menu](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/preview/previewMenu.png)
@@ -200,3 +202,21 @@ The following image shows the preview menu options:
 The menu contains 6 entries that will be described in the next sections.
 
 #### Site selector
+The site selector list is populated with the data present on the configuration file **cdc-accelerator.json**, more specifically, in the source section.
+Selecting a site will reload the page to load the web screen sets and email templates from that site.
+
+#### WebScreenSets
+The WebScreenSets entry can be expanded to show all the site's web screen sets. Each web screen set can also be expanded to show all of its web screens. When clicking on a web screen its content is loaded in the right side of the page and the user can interact with the web screen to test its functionality.
+
+#### EmailTemplates
+The EmailTemplates entry can be expanded to show all the site's email templates. Each email template can also be expanded to show all of its locales. When clicking on a locale the email template is loaded in the right side of the page, with the specific locale and the user can interact with the email template to test its functionality.
+
+#### Logout
+The Logout entry will logout the user from the customer data cloud console.
+
+#### Show Debug UI
+The Show Debug UI entry will show a bar with some debug information
+
+#### Enable Event Logger
+The Enable Event Logger entry will enable gigya's logger. The browser console must be open the see the data.
+
