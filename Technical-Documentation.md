@@ -254,28 +254,31 @@ The filter argument allows the user to filter what (s)he wants to see, if no fil
 The filter it's an array of JSON objects, each object is a filter for a specific apiKey. 
 For example:
 ```
-                `[{`
-                    `apiKey: '1_2ABCDEFGHI345',`
-                    `screens: [{ screenSetID: 'PreferencesCenter-ProfileUpdate', screenID: 'gigya-update-profile-screen' }],`
-                    `emails: [ { emailID: 'codeVerification', languages: ['en'] } ]`
-                `}]`
+  [{
+    apiKey: '1_2ABCDEFGHI345',
+    screens: [{ screenSetID: 'PreferencesCenter-ProfileUpdate', screenID: 'gigya-update-profile-screen' }],
+    emails: [ { emailID: 'codeVerification', languages: ['en'] } ]
+  }]
 ```
 In the example above the filter contains one filter for the api key '1_2ABCDEFGHI345'. All other api keys existing in the configuration file will have no filter active.
 When selecting the example api key in the preview, only one web screen set and one email template will be displayed, due to the example filter configuration.
 
 Another example of a filter configuration can be:
-                `[{`
-                    `apiKey: '1_2ABCDEFGHI345',`
-                    `screens: [`
-                        `{ screenSetID: 'PreferencesCenter-ProfileUpdate', screenID: 'gigya-update-profile-screen' },`
-                        `{ screenSetID: 'PreferencesCenter-Landing', screenID: 'gigya-login-screen' },`
-                    `],`
-                    `emails: []`
-                `},`
-                `{`
-                    `apiKey: '*',`
-                    `emails: [{ emailID: 'doubleOptIn', languages: ['ar', 'en', 'pt-br'] } ]`
-                `}]`
+```
+  [{
+    apiKey: '1_2ABCDEFGHI345',
+    screens: [
+      { screenSetID: 'PreferencesCenter-ProfileUpdate', screenID: 'gigya-update-profile-screen' },
+      { screenSetID: 'PreferencesCenter-Landing', screenID: 'gigya-login-screen' },
+    ],
+    emails: []
+  },
+  {
+    apiKey: '*',
+    emails: [{ emailID: 'doubleOptIn', languages: ['ar', 'en', 'pt-br'] } ]
+  }]
+```
+
 In the example above the filter contains two filters, one for the api key '1_2ABCDEFGHI345' and another for all other api keys existing in the configuration file, due to the '*' in the apiKey property.
 When selecting the api key '1_2ABCDEFGHI345' in the preview, two web screen sets and no email templates will be displayed. 
 When selecting a different api key all web screen sets and one email template 'doubleOptIn' with the locales 'ar', 'en' and 'pt-br' will be displayed.
