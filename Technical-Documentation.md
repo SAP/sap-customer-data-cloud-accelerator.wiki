@@ -251,12 +251,15 @@ default value is true
 #### Filter
 
 The filter argument allows the user to filter what (s)he wants to see, if no filter is specified all the data is shown.
-The filter it's an array of JSON objects, each object is a filter for a specific apiKey. For example:
+The filter it's an array of JSON objects, each object is a filter for a specific apiKey. 
+For example:
+```
                 `[{`
                     `apiKey: '1_2ABCDEFGHI345',`
                     `screens: [{ screenSetID: 'PreferencesCenter-ProfileUpdate', screenID: 'gigya-update-profile-screen' }],`
                     `emails: [ { emailID: 'codeVerification', languages: ['en'] } ]`
                 `}]`
+```
 In the example above the filter contains one filter for the api key '1_2ABCDEFGHI345'. All other api keys existing in the configuration file will have no filter active.
 When selecting the example api key in the preview, only one web screen set and one email template will be displayed, due to the example filter configuration.
 
