@@ -186,7 +186,7 @@ During this operation the email templates' files are read from the build directo
 
 ## Preview
 
-The preview mode is a feature of the accelerator tool that allows the users to see and test the changes in the local environment, without the need to deploy the data to the customer data cloud console.
+The preview mode is a feature of the accelerator tool that allows the users to see and test the changes in the local environment, without the need to deploy the data to the customer data cloud console. Currently, it supports two features: Web screen sets and email templates.
 
 To make it available execute the following command:
     npm run start
@@ -195,7 +195,8 @@ This will start an NGINX server, that will execute the **src/index.html** file a
 To stop the server press the keyboard keys `ctrl + c`.
 
 ### Menu
-The menu can be used to navigate on the preview page. Alternatively, the user can change the url to navigate directly to a web screen set or email template and the menu will exapnd automatically to show the pretended resource.
+The menu can be used to navigate on the preview page. Alternatively, the user can change the url to navigate directly to a web screen set or email template and the menu will expand automatically to show the pretended resource.
+The menu was implemented using the plugin bs5treeview.
 
 The following image shows the preview menu options:
 
@@ -247,5 +248,54 @@ default value is true
  - lang: The language of the web screen sets. The default value is 'en'.
  - filter: Filters the content that should be presented on the preview. It's an array of JSON objects, each object is a filter for a specific apiKey.
 
-Describe filter format
+#### Filter
 
+The filter argument allows the user to filter what (s)he wants to see, if no filter is specified all the data is shown.
+The filter it's an array of JSON objects, each object is a filter for a specific apiKey. For example:
+                `[{`
+                    `apiKey: '1_2ABCDEFGHI345',`
+                    `screens: [{ screenSetID: 'PreferencesCenter-ProfileUpdate', screenID: 'gigya-update-profile-screen' }],`
+                    `emails: [ { emailID: 'codeVerification', languages: ['en'] } ]`
+                `}]`
+In the example above the filter contains one filter for the api key '1_2ABCDEFGHI345'. All other api keys existing in the configuration file will have no filter active.
+When selecting the example api key in the preview, only one web screen set and one email template will be displayed, due to the example filter configuration.
+
+Another example of a filter configuration can be:
+                `[{`
+                    `apiKey: '1_2ABCDEFGHI345',`
+                    `screens: [`
+                        `{ screenSetID: 'PreferencesCenter-ProfileUpdate', screenID: 'gigya-update-profile-screen' },`
+                        `{ screenSetID: 'PreferencesCenter-Landing', screenID: 'gigya-login-screen' },`
+                    `],`
+                    `emails: []`
+                `},`
+                `{`
+                    `apiKey: '*',`
+                    `emails: [{ emailID: 'doubleOptIn', languages: ['ar', 'en', 'pt-br'] } ]`
+                `}]`
+In the example above the filter contains two filters, one for the api key '1_2ABCDEFGHI345' and another for all other api keys existing in the configuration file, due to the '*' in the apiKey property.
+When selecting the api key '1_2ABCDEFGHI345' in the preview, two web screen sets and no email templates will be displayed. 
+When selecting a different api key all web screen sets and one email template 'doubleOptIn' with the locales 'ar', 'en' and 'pt-br' will be displayed.
+
+#### Classes
+
+The preview functionality uses some core classes, like Gigya, Navigation and Configuration and feature classes, like WebScreensSets and EmailTemplates.
+When adding a new feature class the following methods must be implemented:
+ - isChanged: this function returns true if the feature needs to react to a change, false otherwise
+ - onChanged: this function displays the content that should be presented to the user
+ - getMenu: this function returns the menu data that should be presented to the user
+
+##### Gigya
+The Gigya class requests and loads the customer data cloud Web SDK. It makes available a global object called gigya.
+
+##### Navigation
+The Navigation class handles the URL hash and the sites to load. Each time the URL changes or a menu item is selected the Navigation class handles it. 
+
+##### Configuration
+The Configuration class reads the data from the configuration file.
+
+##### WebScreenSets
+The WebScreenSets class handles all the functionality regarding web screen sets. Reads the web screen set data files (javascript and css), displays the web screens sets and provides the web screen sets menu data.
+
+##### EmailTemplates
+The EmailTemplates class handles all the functionality regarding email templates. Reads the email templates data files, displays the email templates and provides the email templates menu data.
