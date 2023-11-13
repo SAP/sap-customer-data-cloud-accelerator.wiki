@@ -190,7 +190,7 @@ The preview mode is a feature of the accelerator tool that allows the users to s
 
 To make it available execute the following command:
     npm run start
-This will start an NGINX server that will execute a build operation to generate the local files stored in the `build` directory and then loads them in a browser window.
+This will start an NGINX server, that will execute the **src/index.html** file and performs a build operation to generate the local files stored in the `build` directory and then loads them in a browser window.
 
 To stop the server press the keyboard keys `ctrl + c`.
 
@@ -235,4 +235,8 @@ The Show Debug UI entry will show a bar with some debug information
 
 #### Enable Event Logger
 The Enable Event Logger entry will enable gigya's logger. The browser console must be open the see the data.
+
+### Architecture
+Its code is on directory **cdc-accelerator/preview**.
+Describe preview arguments
 
