@@ -237,6 +237,15 @@ The Show Debug UI entry will show a bar with some debug information
 The Enable Event Logger entry will enable gigya's logger. The browser console must be open the see the data.
 
 ### Architecture
-Its code is on directory **cdc-accelerator/preview**.
-Describe preview arguments
+The preview code is on directory **cdc-accelerator/preview**.
+The preview function receives a JSON object as argument, with the following properties:
+ - apiKey: apiKey to be used, by default it is used the apiKey from the preview URL
+ - origin: the name of the section in the configuration files that will be used to load the sites' apiKeys. The default value is 'deploy'
+ - useLocalWebSdk: boolean to decide if the web sdk file should be the local one or retrieved from the customer data cloud console. The 
+default value is true
+ - useLocalScreenSets: boolean to decide if the web screen sets data to load should be the local one or retrieved from the customer data cloud console. The default value is true
+ - lang: The language of the web screen sets. The default value is 'en'.
+ - filter: Filters the content that should be presented on the preview. It's an array of JSON objects, each object is a filter for a specific apiKey.
+
+Describe filter format
 
