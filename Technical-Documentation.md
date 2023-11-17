@@ -28,7 +28,7 @@ At this point you are ready to start working on the Customer Data Cloud accelera
 
 Customer Data Cloud accelerator offers some operations to be used by the user when working on a project, these are described next:
 ## init
-  This operation will get the data from the site(s) configured on file **cdc-accelerator.json**. 
+  The init operation will read the data from the site(s) configured on file **cdc-accelerator.json**. 
   It creates a **src** directory and one to many subdirectories named with the site domain. Inside the subdirectories, is also created a directory, for each feature, that will have files containing feature related data.  
   This feature will only work if the **src** directory do not exists, otherwise it will show an error, saying that data already exists and to use the _reset_ operation to start from scratch. 
   These files in **src** directory are the ones to work with by the user.
