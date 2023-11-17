@@ -29,7 +29,8 @@ To start working on a project the first thing to do is to prepare the configurat
 
 ## Configuration file
 An example configuration file is provided on the project root and is called **cdc-accelerator.json**. Its content is a JSON object which contains three sections that will be described on the next sections.
-The following image shows an example of the content of the configuration file:
+The following image shows an example of the content of the configuration file:  
+
 TODO add configurationFile.png
 
 ### source
@@ -226,6 +227,7 @@ The preview mode is a feature of the accelerator tool that allows the users to s
 To make it available execute the following command:
     npm run start
 This will start an NGINX server, that will execute the **src/index.html** file and performs a build operation to generate the local files stored in the **build** directory and then loads them in a browser window.
+If the **src/index.html** file do not exists a template file existing on **src/cdc-accelerator/templates/preview/index.html** will be copied to **src/index.html** and will be used.
 
 To stop the server press the keyboard keys `ctrl + c`.
 
