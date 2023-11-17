@@ -33,15 +33,15 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
   This feature will only work if the **src** directory do not exists, otherwise it will show an error, saying that data already exists and to use the _reset_ operation to start from scratch. 
   These files in **src** directory are the ones to work with by the user.
 ## reset
-  This operation will recursively delete the **src** directory and execute the _init_ operation.
+  The reset operation will recursively delete the **src** directory and execute the _init_ operation.
 ## build
-  This operation will process the files, for each site and each feature, that exist on **src** directory and bundles them, in a way to be prepared to be sent to the Cloud Data Customer console. These processed files are stored in the **build** directory containing the same directory structure as the **src** directory
+  The build operation will process the files, for each site and each feature, that exist on **src** directory and bundles them, in a way to be prepared to be sent to the Cloud Data Customer console. These processed files are stored in the **build** directory containing the same directory structure as the **src** directory
 ## deploy 
-  This operation will run the `build` command and then process the files, for each site and each feature, that exist on **build** directory and send its data to the Cloud Data Customer console, using its REST API.
+  The deploy operation will run the `build` command and then process the files, for each partner, site and feature, that exist on **build** directory and send its data to the Cloud Data Customer console, using its REST API.
 ## start
-  This operation will start a local development server. This server will execute the content of the **cdc-accelerator/preview** directory to render the content of the **build** directory. This will allow local development manual testing before deploying the data to the Customer Data Cloud's console
+  The start operation will start a local development server. This server will execute the file **src/index.html**, that uses the content of the **cdc-accelerator/preview** directory, to render the content of the **build** directory. This will allow local development and manual testing before deploying the data to the Customer Data Cloud's console
 ## test
-  This operation will execute the unit tests implemented for each feature implemented on Customer Data Cloud accelerator
+  The test operation will execute the unit tests implemented for each feature implemented on Customer Data Cloud accelerator
 
 # Architecture
 The working directory structure can be seen on the next image:
