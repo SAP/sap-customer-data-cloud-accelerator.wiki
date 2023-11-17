@@ -56,38 +56,38 @@ The next chapter will describe the site features.
 #### Schema
 This feature allows a user to change a site's schema related data.
 ##### init
-During this operation the schema related data is obtained from a site and stored on different files on directory `src/<partner-name>/Sites/<site-domain>/Schema`.
-The files are called data.json, which contains the data schema related data; profile.json, which contains the profile schema related data; and subscriber.json, which contains the subscriber schema related data.  
+During the init operation the schema related data is obtained from a site and stored on different files on directory **src/<partner-name>/Sites/<site-domain>/Schema**.
+The files are called **data.json**, which contains the data schema related data; **profile.json**, which contains the profile schema related data; and **subscriber.json**, which contains the subscriber schema related data.  
 The following image shows the schema related data on Customer Data Cloud console:
     
 ![Accounts Schema Editor](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/accountsSchemaEditor.png)
 
 ##### reset
-During this operation the Schema directory, of all sites that are configured on the configuration file, will be refreshed with the schema data of the sites. More detailed the Schema directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
+During the reset operation the **Schema** directory, of all sites that are configured on the configuration file, will be refreshed with the schema data of the sites. More detailed the **Schema** directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
 ##### build
-During this operation the schema files are simply copied from the `src` directory to the `build` directory, maintaining the directory structure.  
+During the build operation the schema files are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.  
 There is no need to perform any transformation on the files
 
 ##### deploy
-During this operation the schema files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
+During the deploy operation the schema files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
 
 #### Policies
 This feature allows a user to manage a site's policy-related data.
 
 ##### init
-During this operation the Policies are obtained from a site and stored on different files on directory `src/<partner-name>/Sites/<site-domain>/Policies`.
-The files are called policies.json, which contains the policies policy-related data. 
+During the init operation the policies are obtained from a site and stored on different files on directory **src/<partner-name>/Sites/<site-domain>/Policies**.
+The files are called **policies.json**, which contains the policies related data. 
 
 ##### reset
-During this operation the Policies directory, of all sites that are configured on the configuration file, will be refreshed with the policies data of the sites. More detailed the Policies directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
+During the reset operation the **Policies** directory, of all sites that are configured on the configuration file, will be refreshed with the policies data of the sites. More detailed the **Policies** directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
 ##### build
-During this operation the policies files are simply copied from the `src` directory to the `build` directory, maintaining the directory structure.  
+During the build operation the policies files are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.  
 There is no need to perform any transformation on the files
 
 ##### deploy
-During this operation the policies files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
+During the deploy operation the policies files are read from the **build** directory and its content sent to Customer Data Cloud console using its REST API.
 
 
 #### WebSdk
