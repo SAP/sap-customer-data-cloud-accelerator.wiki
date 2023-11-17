@@ -91,44 +91,44 @@ During the deploy operation the policies files are read from the **build** direc
 
 
 #### WebSdk
-This feature allows a user to manage the webSdk data.
+This feature allows a user to manage the web SDK data.
 
 ##### init
-During this operation the webSdk related data is obtained from a site and stored on a different file on the directory `src/<partner-name>/Sites/<site-domain>/WebSdk`.
-The files are called webSdk.json, which contains the data webSdk related data; 
+During the init operation the web SDK related data is obtained from a site and stored on a different file on the directory **src/<partner-name>/Sites/<site-domain>/WebSdk**.
+The files are called **webSdk.json**, which contains the web SDK related data; 
 
 ##### reset
-During this operation the WebSdk directory, of all sites that are configured on the configuration file, will be refreshed with the webSdk data of the sites. More detailed the WebSdk directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
+During the reset operation the **WebSdk** directory, of all sites that are configured on the configuration file, will be refreshed with the web SDK data of the sites. More detailed the **WebSdk** directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
 ##### build
-During this operation the webSdk files are simply copied from the `src` directory to the `build` directory, maintaining the directory structure.
+During the build operation the web SDK files are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.
 There is no need to perform any transformation on the files
 
 ##### deploy
-During this operation the webSdk files are read from the build directory and it's content is sent to the Costumer Data Cloud console using it's REST API.
+During the deploy operation the web SDK files are read from the **build** directory and its content is sent to the Costumer Data Cloud console using it's REST API.
 
 #### WebScreenSets
 This feature allows a user to change a site's web screen sets related data.
 ##### init
-During this operation the web screen sets related data is obtained from a site and stored on different files on directory `src/<partner-name>/Sites/<site-domain>/WebScreenSets`.
-A subdirectory is created for each web screen set with the same name as the web screen set. The files are called <webScreenSet>.js, which contains the javascript code of the web screen set; <webScreenSet>.default.css, which contains the style sheets code of the web screen set.
+During the init operation the web screen sets related data is obtained from a site and stored on different files on directory **src/<partner-name>/Sites/<site-domain>/WebScreenSets**.
+A subdirectory is created for each web screen set with the same name as the web screen set. The files are called `<webScreenSet>.js`, which contains the javascript code of the web screen set; `<webScreenSet>.default.css`, which contains the style sheets code of the web screen set.
 The following image shows the web screen set related data on Customer Data Cloud console:
     
 ![Web Screen Sets Editor](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/webScreeenSetJavascript.png)
 
 ##### reset
-During this operation the WebScreenSets directory, of all sites that are configured on the configuration file, will be refreshed with the web screen set data of the sites. More detailed the WebScreenSets directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
+During the reset operation the **WebScreenSets** directory, of all sites that are configured on the configuration file, will be refreshed with the web screen set data of the sites. More detailed the **WebScreenSets** directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
 ##### build
-During this operation the web screen set files that exists on the src directory are processed and bundled together in the build directory. The src directory can have several files, more than the initially created during the init operation. For example if the user want to customize the css code, instead of changing the <webScreenSet>.default.css, he should create a new file <webScreenSet>.custom.css and during the build operation these files will be merged into a single file called <webScreenSet>.css. The same can happen with the javascript files, instead of adding lots of code into a single file, we can write the code in several modules, a file can import code from other files and during the build operation these files will be merged into a single file called <webScreenSet>.js.
+During the build operation the web screen set files that exists on the **src** directory are processed and bundled together in the **build** directory. The **src** directory can have several files, more than the initially created during the init operation. For example if the user wants to customize the css code, instead of changing the `<webScreenSet>.default.css`, he should create a new file `<webScreenSet>.custom.css` and during the build operation these files will be merged into a single file called `<webScreenSet>.css`. The same can happen with the javascript files, instead of adding lots of code into a single file, we can write the code in several modules, a file can import code from other files and during the build operation these files will be merged into a single file called `<webScreenSet>.js`.
 
 ##### deploy
-During this operation the web screen set files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
+During the deploy operation the web screen set files are read from the **build** directory and its content sent to Customer Data Cloud console using its REST API.
 
 #### EmailTemplates
 This feature allows a user to change a site's email templates related data.
 ##### init
-During this operation the email templates related data is obtained from a site and stored in different files in directory `src/<partner-name>/Sites/<site-domain>/EmailTemplates`.
+During the init operation the email templates related data is obtained from a site and stored in different files in directory **src/<partner-name>/Sites/<site-domain>/EmailTemplates**.
 Two subdirectories are created for each email template: 
 * locales - will contain several subdirectories, one for each email template, each one containing one or more translation files. The filename's pattern is `<locale>.json`.
 
@@ -145,10 +145,10 @@ The following image shows the email templates related data on Customer Data Clou
 ![Email templates on Customer data cloud](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailTemplatesOnCdc.png)
 
 ##### reset
-During this operation the `EmailTemplates` directory, of all sites that are configured on the configuration file, will be refreshed with the email templates data of the sites. More detailed the `EmailTemplates` directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
+During the reset operation the **EmailTemplates** directory, of all sites that are configured on the configuration file, will be refreshed with the email templates data of the sites. More detailed the **EmailTemplates** directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
 ##### build
-During this operation the email templates files that exists on the `src` directory are processed and bundled together in the `build` directory. 
+During the build operation the email templates files that exists on the **src** directory are processed and bundled together in the **build** directory. 
 
 Two subdirectories are processed, during the build operation, for each email template: 
 * locales - which contain several subdirectories, one for each email template, each one containing one or more translation files.
@@ -161,7 +161,7 @@ For example:
     `"GREETING": "Hi",`
     `"BYE": "Best regards",`
 `}`
-This means that each occurrence of the following template message `FROM`, in the email template, will be replaced with the string `Someone <address@domain.com>` and its content stored in the directory `build/<partner-name>/Sites/<site-domain>/EmailTemplates/<templateName>` on the file `<templateName>-<locale>.html`. A file will be generated per each locale of the email template with its content already translated.
+This means that each occurrence of the following template message `FROM`, in the email template, will be replaced with the string `Someone <address@domain.com>` and its content stored in the directory **build/<partner-name>/Sites/<site-domain>/EmailTemplates/<templateName>** on the file `<templateName>-<locale>.html`. A file will be generated per each locale of the email template with its content already translated.
 
 The following image shows the project structure of the build subdirectory and the email template files:
 ![Build directory project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailLocalesProjectStructureBuild.png)
@@ -182,21 +182,21 @@ This means that each occurrence of the template message `{{GREETING}}`, will be 
 The translation is done using the `mustache` dependency, for more details about the templates configuration see its [documentation page](https://www.npmjs.com/package/mustache). 
 
 ##### deploy
-During this operation the email templates' files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
+During the deploy operation the email templates' files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
 
 ## Preview
 
-The preview mode is a feature of the accelerator tool that allows the users to see and test the changes in the local environment, without the need to deploy the data to the customer data cloud console. Currently, it supports two features: Web screen sets and email templates.
+The preview mode is a feature of the accelerator tool that allows the users to see and test the changes in the local environment, without the need to deploy the data to the customer data cloud console. Currently, it supports two features: web screen sets and email templates.
 
 To make it available execute the following command:
     npm run start
-This will start an NGINX server, that will execute the **src/index.html** file and performs a build operation to generate the local files stored in the `build` directory and then loads them in a browser window.
+This will start an NGINX server, that will execute the **src/index.html** file and performs a build operation to generate the local files stored in the **build** directory and then loads them in a browser window.
 
 To stop the server press the keyboard keys `ctrl + c`.
 
 ### Menu
 The menu can be used to navigate on the preview page. Alternatively, the user can change the url to navigate directly to a web screen set or email template and the menu will expand automatically to show the pretended resource.
-The menu was implemented using the plugin bs5treeview.
+The menu was implemented using the plugin `bs5treeview`.
 
 The following image shows the preview menu options:
 
@@ -205,7 +205,7 @@ The following image shows the preview menu options:
 The menu contains 6 entries that will be described in the next sections.
 
 #### Site selector
-The site selector list is populated with the data present on the configuration file **cdc-accelerator.json**, more specifically, in the source section.
+The site selector list is populated with the data present on the configuration file **cdc-accelerator.json**, more specifically, in the source section. A site selector entry contains the site domain followed by the partner name.
 Selecting a site will reload the page to load the web screen sets and email templates from that site.
 
 The following image shows the selector expanded:
