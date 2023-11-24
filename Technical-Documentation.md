@@ -195,7 +195,7 @@ After the user chooses to have make a reset operation, the init is triggered on 
 During the build operation the acl files are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.
 There is no need to perform any transformation on the files.
 
-##### deploy
+###### deploy
 During the deploy operation the acl files are read from the **build** directory and its content is sent to the selected partner console using it's REST API endpoint.
 
 #### EmailTemplates
