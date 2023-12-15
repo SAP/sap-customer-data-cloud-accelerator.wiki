@@ -85,7 +85,8 @@ To quicky check the possible commands and options the `help`command should be ex
 ```
     npx cdc help
 ```
-```The output will be something like:
+```
+The output will be something like:
 Usage: npx cdc [options] [command]
 
 A development environment for SAP Customer Data Cloud that enables the use of modern tools, such as JavaScript and source control.
@@ -102,6 +103,21 @@ Commands:
   build [options]   Processes the local data and prepares it to be deployed to the cdc console
   deploy [options]  Deploys the local data to the cdc console on the sites configured
   help [command]    display help for command
+```
+
+It is possible to get help for a specific command, e.g:
+```
+    npx cdc help init
+```
+```
+The output will be something like:
+Usage: npx cdc init [options]
+
+Reads the data from the cdc console of the sites configured
+
+Options:
+  -f, --feature [feature]  Single feature to be executed (choices: "PermissionGroups", "EmailTemplates", "Policies", "Schema", "SmsTemplates", "WebScreenSets", "WebSdk")
+  -h, --help               display help for command
 ```
 
 # Architecture
