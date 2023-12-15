@@ -121,6 +121,19 @@ Options:
   -h, --help               display help for command
 ```
 
+All CLI commands can be used during the development of the current project, except `setup` command.  
+
+## Setup command
+Setup command should only be used on a new project that have this CLI has an installed dependency.  
+Setup will prepare the new project to be usable without manual tasks from the user. Setup will perform the following tasks on the new project:
+- will add npm dependencies to package.json file and installs them, to be able to use the specified tools
+- will generate npm scripts on package.json file, to be able to execute the required operations
+- will generate jest configuration on package.json file, to be able to execute unit tests
+- will generate tools' configuration files, for the tools to behave uniformely
+- will generate .env file, for the user to set its own credentials
+- will generate cdc-accelerator.json configuration file, the user just need to specify the sites he wants to work with
+- will generate the preview file, that will allow to use the preview functionality
+
 # Architecture
 The working directory structure can be seen on the next image:
 
