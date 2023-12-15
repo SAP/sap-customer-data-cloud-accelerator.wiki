@@ -84,7 +84,8 @@ Besides the npm scripts a CLI can be used to execute all operations. The CLI is 
 To quicky check the possible commands and options the `help`command should be executed:
 ```
     npx cdc help
-
+```
+```
 The output will be something like:
 Usage: npx cdc [options] [command]
 
