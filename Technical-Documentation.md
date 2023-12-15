@@ -80,8 +80,9 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
   The test operation will execute the unit tests implemented for each feature implemented on Customer Data Cloud accelerator
 
 # Command line interface (CLI)
-Besides the npm scripts a CLI can be used to execute all operations. The CLI is used by executing the command `npx cdc <operation>`.
-To quicky check the possible commands and options the `help`command should be executed:
+Besides the npm scripts a CLI can be used to execute all operations. 
+The CLI is used by executing the command `npx cdc <operation>`.
+To quicky check the possible commands and options the `help` command should be executed:
 ```
     npx cdc help
 ```
