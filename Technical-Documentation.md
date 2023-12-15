@@ -79,6 +79,31 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
 ### test
   The test operation will execute the unit tests implemented for each feature implemented on Customer Data Cloud accelerator
 
+# Command line interface (CLI)
+Besides the npm scripts a CLI can be used to execute all operations. The CLI is used by executing the command `npx cdc <operation>`.
+To quicky check the possible commands and options the `help`command should be executed:
+'''
+npx cdc help
+
+The output will be something like:
+Usage: npx cdc [options] [command]
+
+A development environment for SAP Customer Data Cloud that enables the use of modern tools, such as JavaScript and source control.
+
+Options:
+  -V, --version     output the version number
+  -h, --help        display help for command
+
+Commands:
+  start             Launch local server for testing using the preview functionality
+  setup             Setup a new project after this dependency is installed
+  init [options]    Reads the data from the cdc console of the sites configured
+  reset [options]   Deletes the local folder and reads the data from the cdc console of the sites configured
+  build [options]   Processes the local data and prepares it to be deployed to the cdc console
+  deploy [options]  Deploys the local data to the cdc console on the sites configured
+  help [command]    display help for command
+'''
+
 # Architecture
 The working directory structure can be seen on the next image:
 
