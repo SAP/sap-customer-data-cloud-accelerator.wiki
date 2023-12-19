@@ -419,6 +419,13 @@ In the example above the filter contains two filters, one for the api key '1_2AB
 When selecting the api key '1_2ABCDEFGHI345' in the preview, two web screen sets and no email templates will be displayed. 
 When selecting a different api key all web screen sets and one email template 'doubleOptIn' with the locales 'ar', 'en' and 'pt-br' will be displayed.
 
+##### Testing
+
+To test the Preview functionality the automation tool Cypress is used.
+To start the test, go to the package.json, and there are two commands that are essencial to execute the cypress test, `"cypress:ci": "start-server-and-test start http://localhost:3000 cypress:stage"` and `"cypress:stage": "cypress run --browser chrome"`. What the first command will do is run the command `npm run start` so that the server can start, then while the server is running the command "cypress:stage" is used, what it will do is run cypress with the google chrome definitions through the terminal console.
+The test consist in navigating through the menu, starting with the WebScreenSet feature and opening all the webScreenSet templates and clicking on the screenSet. Then the test will create a similar screenset and it will compare the created screenSet html with the screenSet that's in the localhost. It will do this with every webScreenSet Template.
+After the webScreenSets are done, the test will automatically do the same for the EmailTemplates, opening each of the templates, reading the 'cdc-accelerator.json' file so it we could get the baseDomain and fileFolder and then comparing the html of the file with the html that is found on the localhost.
+
 #### Classes
 
 The preview functionality uses some core classes, like Gigya, Navigation and Configuration and feature classes, like WebScreensSets and EmailTemplates.
@@ -441,3 +448,4 @@ The WebScreenSets class handles all the functionality regarding web screen sets.
 
 ##### EmailTemplates
 The EmailTemplates class handles all the functionality regarding email templates. Reads the email templates data files, displays the email templates and provides the email templates menu data.
+
