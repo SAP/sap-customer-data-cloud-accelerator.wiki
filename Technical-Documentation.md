@@ -319,6 +319,43 @@ The translation is done using the `mustache` dependency, for more details about 
 During the deploy operation the email templates' files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
 
 
+#### SMSTemplates
+This feature allows a user to change a site's sms templates related data.
+##### init
+During the init operation the sms templates related data is obtained from a site and stored in different files in directory **src/<partner-name>/Sites/<site-domain>/SmsTemplates**.
+Two main subdirectories are created for each SMS template type (otp and tfa):
+
+otp and tfa - Each of these directories will contain two subdirectories: 
+
+globalTemplates and templatesPerCountryCode, each one containing the respective translation files.
+
+globalTemplates - This subdirectory contains the template files applicable globally. The filename pattern is <locale>.txt.
+
+templatesPerCountryCode - This subdirectory contains directories for different custom cellphone codes, each containing the SMS templates specific to that country code. The filename pattern within these directories is <locale>.txt.
+
+The following image shows the sms templates related data on Customer Data Cloud console:
+    
+![Email templates on Customer data cloud](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailTemplatesOnCdc.png) --> Change Image
+
+##### reset
+During the reset operation, the SmsTemplates directory, for all sites configured in the configuration file, will be refreshed with the SMS templates data of the sites. This involves deleting the **SmsTemplates** directory for each site and then executing the init operation again.
+
+##### build
+During the build operation, the SMS templates files that exist in the src directory are processed and bundled together in the build directory. This process involves two steps for each type of SMS template (otp and tfa):
+
+The contents of the globalTemplates and templatesPerCountryCode directories are copied to the corresponding location in the build directory, preserving the structure and file names.
+The template files are processed, and any template-specific content is replaced according to the corresponding locale or country-specific settings.
+
+This build process ensures that all SMS templates are correctly prepared for deployment, with localized content and country-specific customizations appropriately applied.
+
+The following image shows the project structure of the build subdirectory and the sms template files:
+![Build directory project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailLocalesProjectStructureBuild.png) --Change Image
+
+
+##### deploy
+During the deploy operation, the SMS templates' files are read from the build directory, and their content is sent to the Customer Data Cloud console using its REST API.
+
+
 ## Preview
 
 The preview mode is a feature of the accelerator tool that allows the users to see and test the changes in the local environment, without the need to deploy the data to the customer data cloud console. Currently, it supports two features: web screen sets and email templates.
