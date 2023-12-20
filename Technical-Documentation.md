@@ -31,7 +31,42 @@ To start working on a project the first thing to do is to prepare the configurat
 An example configuration file is provided on the project root and is called **cdc-accelerator.json**. Its content is a JSON object which contains three sections that will be described on the next sections.
 The following image shows an example of the content of the configuration file:  
 
-TODO add configurationFile.png
+```
+  {
+    "source": [
+        {
+            "apiKey": "4_Ch-q_qKrjBJ_-QBEfMPkKA"
+        },
+        {
+            "apiKey": "4_tqmAZeYVLPfPl9SYu_iFxA"
+        }
+    ],
+    "deploy": [
+        {
+            "apiKey": "4_Ch-q_qKrjBJ_-QBEfMPkKA"
+        },
+        {
+            "apiKey": "4_tqmAZeYVLPfPl9SYu_iFxA"
+        }
+    ],
+    "cache": [
+        {
+            "apiKey": "4_51rYFDhKRgNJdru9HSz0JA",
+            "baseDomain": "cdc-accelerator.preferences-center.nescafe.com",
+            "dataCenter": "eu1",
+            "partnerId": 79597568,
+            "partnerName": "SAP Customer Data Cloud"
+        },
+        {
+            "apiKey": "4_DJV5S94zn_l7bYAKIvhqrA",
+            "baseDomain": "cdc-accelerator.single-site.com",
+            "dataCenter": "eu1",
+            "partnerId": 10560275,
+            "partnerName": "SAP Customer Data Cloud B2B"
+        }
+    ]
+}
+```
 
 ### source
 The source property is mandatory to be filled by the user, it contains an array of objects that are related to sites. The JSON object contained in the source array can have the following properties:
