@@ -366,7 +366,13 @@ Two main subdirectories are created for each SMS template type (otp and tfa):
 
 **globalTemplates** - This subdirectory contains the template files applicable globally. The filename pattern is <locale>.txt.
 
+The following image shows Global templates structure:
+![SMS globalTemplates structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/GlobalTemplates.png) 
+
 **templatesPerCountryCode** - This subdirectory contains directories for different custom cellphone codes, each containing the SMS templates specific to that country code. The filename pattern within these directories is <locale>.txt.
+
+The following image shows templatesPerCountryCode structure:
+![SMS templatesPerCountryCode structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/TemplatePerCountryCode.png) 
 
 The following image shows the sms templates related data on Customer Data Cloud console:
     
@@ -384,7 +390,7 @@ The template files are processed, and any template-specific content is replaced 
 This build process ensures that all SMS templates are correctly prepared for deployment, with localized content and country-specific customizations appropriately applied.
 
 The following image shows the project structure of the build subdirectory and the sms template files:
-![Build directory project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailLocalesProjectStructureBuild.png) --Change Image
+![SMS Build directory project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/SmsTemplatesDirectory.png) 
 
 
 ##### deploy
