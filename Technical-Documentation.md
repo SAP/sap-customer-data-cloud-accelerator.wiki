@@ -325,13 +325,13 @@ This feature allows a user to change a site's sms templates related data.
 During the init operation the sms templates related data is obtained from a site and stored in different files in directory **src/<partner-name>/Sites/<site-domain>/SmsTemplates**.
 Two main subdirectories are created for each SMS template type (otp and tfa):
 
-otp and tfa - Each of these directories will contain two subdirectories: 
+**otp and tfa** - Each of these directories will contain two subdirectories: 
 
-globalTemplates and templatesPerCountryCode, each one containing the respective translation files.
+**globalTemplates and templatesPerCountryCode**, each one containing the respective translation files.
 
-globalTemplates - This subdirectory contains the template files applicable globally. The filename pattern is <locale>.txt.
+**globalTemplates** - This subdirectory contains the template files applicable globally. The filename pattern is <locale>.txt.
 
-templatesPerCountryCode - This subdirectory contains directories for different custom cellphone codes, each containing the SMS templates specific to that country code. The filename pattern within these directories is <locale>.txt.
+**templatesPerCountryCode** - This subdirectory contains directories for different custom cellphone codes, each containing the SMS templates specific to that country code. The filename pattern within these directories is <locale>.txt.
 
 The following image shows the sms templates related data on Customer Data Cloud console:
     
