@@ -376,7 +376,7 @@ The following image shows templatesPerCountryCode structure:
 
 The following image shows the sms templates related data on Customer Data Cloud console:
     
-![Email templates on Customer data cloud](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailTemplatesOnCdc.png) --> Change Image
+![Sms templates on Customer data cloud](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/SmsTemplatesConsole.png)
 
 ##### reset
 During the reset operation, the SmsTemplates directory, for all sites configured in the configuration file, will be refreshed with the SMS templates data of the sites. This involves deleting the **SmsTemplates** directory for each site and then executing the init operation again.
