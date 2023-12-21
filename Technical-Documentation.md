@@ -373,6 +373,12 @@ The following image shows Global templates structure:
 
 **templatesPerCountryCode** - This subdirectory contains directories for different custom cellphone codes, each containing the SMS templates specific to that country code. The filename pattern within these directories is <locale>.txt.
 
+It is mandatory to define a default language for each directory, specifically for OTP, TFA, and templatesPerCountryCode. During initialization, the system retrieves files from the console. The filename pattern in these directories should follow the format <locale>.txt with an added "-default".
+
+To make changes, it's necessary to append "-default" to the filename of the respective <locale>.txt and remove the "-default" from the previous default file. 
+Only one default can be defined per directory.
+
+
 The following image shows templatesPerCountryCode structure:
 ![SMS templatesPerCountryCode structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/TemplatePerCountryCode.png) 
 
