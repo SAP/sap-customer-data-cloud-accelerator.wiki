@@ -1,4 +1,3 @@
-# Guidelines for writing documentation
 This guide's intention is to help with your task of adding documentation to the [sap-customer-data-cloud-accelerator](https://github.com/SAP/sap-customer-data-cloud-accelerator) git repository.
 
 In every team, we have several hands contributing to our project documentation and it's usual that some will use *this* to represent a button and others will use `this`, but at the end of the day, we want our readers to look at a coherent and comprehensive documentation that is easy to go through.
