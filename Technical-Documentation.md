@@ -184,6 +184,45 @@ The working directory structure can be seen on the next image:
 There are two kind of features: partner features, which executes on partner level and site features, which executes on site level.
 The next chapter will describe the site features.
 
+### Partner Features
+
+#### PermissionGroups
+This feature allows a user to change a partner's permission group and acl related data.
+
+##### init
+During the init operation the permission group's related data are obtained from a partner and stored in a JSON file in the directoru **src/<partner-name>/PermissionGroups**.
+The built-in permission groups (groups that start with the character '_') are removed, so the user can't modify those.
+The file is called **PermissionGroups.json**, which contains the permission groups related data.
+
+##### reset
+During the reset operation the **PermissionGroup** directory, will be refreshed with the permission group set data of the partner. More detailed the **PermissionGroup** directory, of the partner that is configured on the configuration file, will be deleted and then it is executed the init operation.
+
+##### build
+During the build operation the permission groups are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.
+There is no need to perform any transformation on the files.
+
+##### deploy
+During the deploy operation the permission group files are read from the **build** directory and its content is sent to the selected partner console using it's REST API.
+
+##### ACLs
+This feature allows a user to change a partner's acl related data.
+
+###### init
+During the init operation the acl related data are obtained from a partner and stored in a JSON file in the directoru **src/<partner-name>/PermissionGroups/Acl**.
+Inside the directory ACL, the number of files will be equal to the number of acl's a partner has, except the build-in acl's, those are removed when writing to the files, so the user can't modify them.
+The file is called **<aclID>.json**, each file will have the ACL for it's aclID.
+
+###### reset
+Since the acl's are inserted on the directory of the permission groups, the reset used on the feature Permission Groups already refreshes the directory **src/<partner-name>/PermissionGroups** so there's no need for any reset method.
+After the user chooses to have make a reset operation, the init is triggered on the permission group feature and the acl init is also triggered.
+
+###### build
+During the build operation the acl files are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.
+There is no need to perform any transformation on the files.
+
+###### deploy
+During the deploy operation the acl files are read from the **build** directory and its content is sent to the selected partner console using it's REST API endpoint.
+
 ### Site Features
 #### Schema
 This feature allows a user to change a site's schema related data.
@@ -256,43 +295,6 @@ During the build operation the web screen set files that exists on the **src** d
 
 ##### deploy
 During the deploy operation the web screen set files are read from the **build** directory and its content sent to Customer Data Cloud console using its REST API.
-
-#### PermissionGroups
-This feature allows a user to change a partner's permission group and acl related data.
-
-##### init
-During the init operation the permission group's related data are obtained from a partner and stored in a JSON file in the directoru **src/<partner-name>/PermissionGroups**.
-The built-in permission groups (groups that start with the character '_') are removed, so the user can't modify those.
-The file is called **PermissionGroups.json**, which contains the permission groups related data.
-
-##### reset
-During the reset operation the **PermissionGroup** directory, will be refreshed with the permission group set data of the partner. More detailed the **PermissionGroup** directory, of the partner that is configured on the configuration file, will be deleted and then it is executed the init operation.
-
-##### build
-During the build operation the permission groups are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.
-There is no need to perform any transformation on the files.
-
-##### deploy
-During the deploy operation the permission group files are read from the **build** directory and its content is sent to the selected partner console using it's REST API.
-
-##### ACLs
-This feature allows a user to change a partner's acl related data.
-
-###### init
-During the init operation the acl related data are obtained from a partner and stored in a JSON file in the directoru **src/<partner-name>/PermissionGroups/Acl**.
-Inside the directory ACL, the number of files will be equal to the number of acl's a partner has, except the build-in acl's, those are removed when writing to the files, so the user can't modify them.
-The file is called **<aclID>.json**, each file will have the ACL for it's aclID.
-
-###### reset
-Since the acl's are inserted on the directory of the permission groups, the reset used on the feature Permission Groups already refreshes the directory **src/<partner-name>/PermissionGroups** so there's no need for any reset method.
-After the user chooses to have make a reset operation, the init is triggered on the permission group feature and the acl init is also triggered.
-
-###### build
-During the build operation the acl files are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.
-There is no need to perform any transformation on the files.
-
-###### deploy
-During the deploy operation the acl files are read from the **build** directory and its content is sent to the selected partner console using it's REST API endpoint.
 
 #### EmailTemplates
 This feature allows a user to change a site's email templates related data.
