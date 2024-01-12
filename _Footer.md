@@ -1,2 +1,0 @@
-See wiki format guidelines here:
-https://sap-my.sharepoint.com/personal/teresa_cerdeira_sap_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fteresa%5Fcerdeira%5Fsap%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files%2FREADME%2Emd&parent=%2Fpersonal%2Fteresa%5Fcerdeira%5Fsap%5Fcom%2FDocuments%2FMicrosoft%20Teams%20Chat%20Files&ga=1
