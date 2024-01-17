@@ -103,6 +103,7 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
   It creates a **src** directory and one to many subdirectories named with the site domain. Inside the subdirectories, is also created a directory, for each feature, that will have files containing feature related data.  
   This feature will only work if the **src** directory do not exists, otherwise it will show an error, saying that data already exists and to use the _reset_ operation to start from scratch. 
   These files in **src** directory are the ones to work with by the user.
+
 ### reset
   The reset operation will recursively delete the **src** directory and execute the _init_ operation.
 ### build
@@ -111,6 +112,9 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
   The deploy operation will run the `build` command and then process the files, for each partner, site and feature, that exist on **build** directory and send its data to the Cloud Data Customer console, using its REST API.
 ### start
   The start operation will start a local development server. This server will execute the file **src/index.html**, that uses the content of the **cdc-accelerator/preview** directory, to render the content of the **build** directory. This will allow local development and manual testing before deploying the data to the Customer Data Cloud's console
+
+[More information on "preview"](#Preview)
+
 ### test
   The test operation will execute the unit tests implemented for each feature implemented on Customer Data Cloud accelerator
 
@@ -184,6 +188,11 @@ SAP data cloud accelerator is supposed to be used on a new project as a local de
  - execute the command `npx cdc setup`, to setup the new CDC project with needed dependencies and generate the configuration files out of the box, to be able to use the different tools
 
 After the execution of the above steps, any change done on the sap-customer-data-cloud-accelerator development branch can be immediately tested on this new project.
+
+<details>
+<summary>Sequence Diagram - Setup</summary>
+![sequence_setup.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_setup.png)
+</details>
 
 # Architecture
 
@@ -439,6 +448,11 @@ This will start an NGINX server, that will execute the **src/index.html** file a
 If the **src/index.html** file do not exists a template file existing on **src/cdc-accelerator/templates/preview/index.html** will be copied to **src/index.html** and will be used.
 
 To stop the server press the keyboard keys `ctrl + c`.
+
+<details>
+<summary>Sequence Diagram - Setup</summary>
+![sequence_development.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_development.png)
+</details>
 
 ### Menu
 The menu can be used to navigate on the preview page. Alternatively, the user can change the url to navigate directly to a web screen set or email template and the menu will expand automatically to show the pretended resource.
