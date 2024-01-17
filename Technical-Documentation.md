@@ -202,15 +202,6 @@ After the execution of the above steps, any change done on the sap-customer-data
 ## Detailed Block Diagram
 ![detailed_block_diagram.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/detailed_block_diagram.png)
 
-## Sequence Diagram - Setup
-![sequence_setup.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_setup.png)
-
-## Sequence Diagram - Usage/Development
-![sequence_development.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_development.png)
-
-## Sequence Diagram - Deployment
-![sequence_deployment.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_deployment.png)
-
 ## Working Directory Structure
 ![Directory Structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/directoryStructure.png)
 
@@ -570,3 +561,13 @@ The WebScreenSets class handles all the functionality regarding web screen sets.
 ##### EmailTemplates
 The EmailTemplates class handles all the functionality regarding email templates. Reads the email templates data files, displays the email templates and provides the email templates menu data.
 
+# Sequence Diagrams
+
+## Sequence Diagram - Setup
+![sequence_setup.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_setup.png)
+
+## Sequence Diagram - Usage/Development
+![sequence_development.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_development.png)
+
+## Sequence Diagram - Deployment
+![sequence_deployment.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_deployment.png)
