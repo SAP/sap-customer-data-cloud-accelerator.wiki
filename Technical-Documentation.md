@@ -110,6 +110,9 @@ Customer Data Cloud accelerator offers some operations to be used by the user wh
   The build operation will process the files, for each site and each feature, that exist on **src** directory and bundles them, in a way to be prepared to be sent to the Cloud Data Customer console. These processed files are stored in the **build** directory containing the same directory structure as the **src** directory
 ### deploy 
   The deploy operation will run the `build` command and then process the files, for each partner, site and feature, that exist on **build** directory and send its data to the Cloud Data Customer console, using its REST API.
+
+[Sequence Diagram - Deployment](#sequence-diagram---deployment)
+
 ### start
   The start operation will start a local development server. This server will execute the file **src/index.html**, that uses the content of the **cdc-accelerator/preview** directory, to render the content of the **build** directory. This will allow local development and manual testing before deploying the data to the Customer Data Cloud's console
 
@@ -446,10 +449,7 @@ If the **src/index.html** file do not exists a template file existing on **src/c
 
 To stop the server press the keyboard keys `ctrl + c`.
 
-<details>
-<summary>Sequence Diagram - Setup</summary>
-![sequence_development.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_development.png)
-</details>
+[Sequence Diagram - Usage/Development](#sequence-diagram---usagedevelopment)
 
 ### Menu
 The menu can be used to navigate on the preview page. Alternatively, the user can change the url to navigate directly to a web screen set or email template and the menu will expand automatically to show the pretended resource.
