@@ -189,7 +189,7 @@ SAP data cloud accelerator is supposed to be used on a new project as a local de
 
 After the execution of the above steps, any change done on the sap-customer-data-cloud-accelerator development branch can be immediately tested on this new project.
 
-[Sequence Diagram - Setup](#Sequence Diagram - Setup)
+[Sequence Diagram - Setup](#sequence-diagram---setup)
 
 # Architecture
 
