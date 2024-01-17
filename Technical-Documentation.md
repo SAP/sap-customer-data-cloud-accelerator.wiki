@@ -197,133 +197,136 @@ After the execution of the above steps, any change done on the sap-customer-data
 # Architecture
 
 ## General Block Diagram
+General visualization of the project architecture
+
 ![general_block_diagram.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/general_block_diagram.png)
 
 ## Detailed Block Diagram
+A detailed look into the project architecture and all of its components
+
 ![detailed_block_diagram.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/detailed_block_diagram.png)
 
 ## Working Directory Structure
 ![Directory Structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/directoryStructure.png)
 
-## Features
+# Features
 There are two kind of features: partner features, which executes on partner level and site features, which executes on site level.
 The next chapter will describe the site features.
+## Partner Features
 
-### Partner Features
-
-#### PermissionGroups
+### PermissionGroups
 This feature allows a user to change a partner's permission group and acl related data.
 
-##### init
+#### init
 During the init operation the permission group's related data are obtained from a partner and stored in a JSON file in the directoru **src/<partner-name>/PermissionGroups**.
 The built-in permission groups (groups that start with the character '_') are removed, so the user can't modify those.
 The file is called **PermissionGroups.json**, which contains the permission groups related data.
 
-##### reset
+#### reset
 During the reset operation the **PermissionGroup** directory, will be refreshed with the permission group set data of the partner. More detailed the **PermissionGroup** directory, of the partner that is configured on the configuration file, will be deleted and then it is executed the init operation.
 
-##### build
+#### build
 During the build operation the permission groups are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.
 There is no need to perform any transformation on the files.
 
-##### deploy
+#### deploy
 During the deploy operation the permission group files are read from the **build** directory and its content is sent to the selected partner console using it's REST API.
 
-##### ACLs
+#### ACLs
 This feature allows a user to change a partner's acl related data.
 
-###### init
+##### init
 During the init operation the acl related data are obtained from a partner and stored in a JSON file in the directoru **src/<partner-name>/PermissionGroups/Acl**.
 Inside the directory ACL, the number of files will be equal to the number of acl's a partner has, except the build-in acl's, those are removed when writing to the files, so the user can't modify them.
 The file is called **<aclID>.json**, each file will have the ACL for it's aclID.
 
-###### reset
+##### reset
 Since the acl's are inserted on the directory of the permission groups, the reset used on the feature Permission Groups already refreshes the directory **src/<partner-name>/PermissionGroups** so there's no need for any reset method.
 After the user chooses to have make a reset operation, the init is triggered on the permission group feature and the acl init is also triggered.
 
-###### build
+##### build
 During the build operation the acl files are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.
 There is no need to perform any transformation on the files.
 
-###### deploy
+##### deploy
 During the deploy operation the acl files are read from the **build** directory and its content is sent to the selected partner console using it's REST API endpoint.
 
-### Site Features
-#### Schema
+## Site Features
+### Schema
 This feature allows a user to change a site's schema related data.
-##### init
+#### init
 During the init operation the schema related data is obtained from a site and stored on different files on directory **src/<partner-name>/Sites/<site-domain>/Schema**.
 The files are called **data.json**, which contains the data schema related data; **profile.json**, which contains the profile schema related data; and **subscriber.json**, which contains the subscriber schema related data.  
 The following image shows the schema related data on Customer Data Cloud console:
     
 ![Accounts Schema Editor](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/accountsSchemaEditor.png)
 
-##### reset
+#### reset
 During the reset operation the **Schema** directory, of all sites that are configured on the configuration file, will be refreshed with the schema data of the sites. More detailed the **Schema** directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
-##### build
+#### build
 During the build operation the schema files are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.  
 There is no need to perform any transformation on the files
 
-##### deploy
+#### deploy
 During the deploy operation the schema files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
 
-#### Policies
+### Policies
 This feature allows a user to manage a site's policy-related data.
 
-##### init
+#### init
 During the init operation the policies are obtained from a site and stored on different files on directory **src/<partner-name>/Sites/<site-domain>/Policies**.
 The files are called **policies.json**, which contains the policies related data. 
 
-##### reset
+#### reset
 During the reset operation the **Policies** directory, of all sites that are configured on the configuration file, will be refreshed with the policies data of the sites. More detailed the **Policies** directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
-##### build
+#### build
 During the build operation the policies files are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.  
 There is no need to perform any transformation on the files
 
-##### deploy
+#### deploy
 During the deploy operation the policies files are read from the **build** directory and its content sent to Customer Data Cloud console using its REST API.
 
 
-#### WebSdk
+### WebSdk
 This feature allows a user to manage the web SDK data.
 
-##### init
+#### init
 During the init operation the web SDK related data is obtained from a site and stored on a different file on the directory **src/<partner-name>/Sites/<site-domain>/WebSdk**.
 The files are called **webSdk.json**, which contains the web SDK related data; 
 
-##### reset
+#### reset
 During the reset operation the **WebSdk** directory, of all sites that are configured on the configuration file, will be refreshed with the web SDK data of the sites. More detailed the **WebSdk** directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
-##### build
+#### build
 During the build operation the web SDK files are simply copied from the **src** directory to the **build** directory, maintaining the directory structure.
 There is no need to perform any transformation on the files
 
-##### deploy
+#### deploy
 During the deploy operation the web SDK files are read from the **build** directory and its content is sent to the Costumer Data Cloud console using it's REST API.
 
-#### WebScreenSets
+### WebScreenSets
 This feature allows a user to change a site's web screen sets related data.
-##### init
+#### init
 During the init operation the web screen sets related data is obtained from a site and stored on different files on directory **src/<partner-name>/Sites/<site-domain>/WebScreenSets**.
 A subdirectory is created for each web screen set with the same name as the web screen set. The files are called `<webScreenSet>.js`, which contains the javascript code of the web screen set; `<webScreenSet>.default.css`, which contains the style sheets code of the web screen set.
 The following image shows the web screen set related data on Customer Data Cloud console:
     
 ![Web Screen Sets Editor](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/webScreeenSetJavascript.png)
 
-##### reset
+#### reset
 During the reset operation the **WebScreenSets** directory, of all sites that are configured on the configuration file, will be refreshed with the web screen set data of the sites. More detailed the **WebScreenSets** directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
-##### build
+#### build
 During the build operation the web screen set files that exists on the **src** directory are processed and bundled together in the **build** directory. The **src** directory can have several files, more than the initially created during the init operation. For example if the user wants to customize the css code, instead of changing the `<webScreenSet>.default.css`, he should create a new file `<webScreenSet>.custom.css` and during the build operation these files will be merged into a single file called `<webScreenSet>.css`. The same can happen with the javascript files, instead of adding lots of code into a single file, we can write the code in several modules, a file can import code from other files and during the build operation these files will be merged into a single file called `<webScreenSet>.js`.
 
-##### deploy
+#### deploy
 During the deploy operation the web screen set files are read from the **build** directory and its content sent to Customer Data Cloud console using its REST API.
 
-#### EmailTemplates
+### EmailTemplates
 This feature allows a user to change a site's email templates related data.
-##### init
+#### init
 During the init operation the email templates related data is obtained from a site and stored in different files in directory **src/<partner-name>/Sites/<site-domain>/EmailTemplates**.
 Two subdirectories are created for each email template: 
 * locales - will contain several subdirectories, one for each email template, each one containing one or more translation files. The filename's pattern is `<locale>.json`.
@@ -340,10 +343,10 @@ The following image shows the email templates related data on Customer Data Clou
     
 ![Email templates on Customer data cloud](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/EmailTemplatesOnCdc.png)
 
-##### reset
+#### reset
 During the reset operation the **EmailTemplates** directory, of all sites that are configured on the configuration file, will be refreshed with the email templates data of the sites. More detailed the **EmailTemplates** directory, of all sites that are configured on the configuration file, will be deleted and then it is executed the init operation.
 
-##### build
+#### build
 During the build operation the email templates files that exists on the **src** directory are processed and bundled together in the **build** directory. 
 
 Two subdirectories are processed, during the build operation, for each email template: 
@@ -377,13 +380,13 @@ This means that each occurrence of the template message `{{GREETING}}`, will be 
 
 The translation is done using the `mustache` dependency, for more details about the templates configuration see its [documentation page](https://www.npmjs.com/package/mustache). 
 
-##### deploy
+#### deploy
 During the deploy operation the email templates' files are read from the build directory and its content sent to Customer Data Cloud console using its REST API.
 
 
-#### SMSTemplates
+### SMSTemplates
 This feature allows a user to change a site's sms templates related data.
-##### init
+#### init
 During the init operation the sms templates related data is obtained from a site and stored in different files in directory **src/<partner-name>/Sites/<site-domain>/SmsTemplates**.
 Two main subdirectories are created for each SMS template type (otp and tfa):
 
@@ -410,10 +413,10 @@ The following image shows the sms templates related data on Customer Data Cloud 
     
 ![Sms templates on Customer data cloud](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/SmsTemplatesConsole.png)
 
-##### reset
+#### reset
 During the reset operation, the SmsTemplates directory, for all sites configured in the configuration file, will be refreshed with the SMS templates data of the sites. This involves deleting the **SmsTemplates** directory for each site and then executing the init operation again.
 
-##### build
+#### build
 During the build operation, the SMS templates files that exist in the src directory are processed and bundled together in the build directory. This process involves two steps for each type of SMS template (otp and tfa):
 
 The contents of the globalTemplates and templatesPerCountryCode directories are copied to the corresponding location in the build directory, preserving the structure and file names.
@@ -425,7 +428,7 @@ The following image shows the project structure of the build subdirectory and th
 ![SMS Build directory project structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/SmsTemplatesDirectory.png) 
 
 
-##### deploy
+#### deploy
 During the deploy operation, the SMS templates' files are read from the build directory, and their content is sent to the Customer Data Cloud console using its REST API.
 
 
