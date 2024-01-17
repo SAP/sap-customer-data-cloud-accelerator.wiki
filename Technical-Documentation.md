@@ -197,17 +197,34 @@ After the execution of the above steps, any change done on the sap-customer-data
 # Architecture
 
 ## General Block Diagram
-General visualization of the project architecture
+General visualization of the project architecture.
 
 ![general_block_diagram.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/general_block_diagram.png)
 
 ## Detailed Block Diagram
-A detailed look into the project architecture and all of its components
+A detailed look into the project architecture and all of its components.
 
 ![detailed_block_diagram.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/detailed_block_diagram.png)
 
 ## Working Directory Structure
 ![Directory Structure](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/directoryStructure.png)
+
+## Sequence Diagrams
+
+### Sequence Diagram - Setup
+The process of creating a new project.
+
+![sequence_setup.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_setup.png)
+
+### Sequence Diagram - Usage/Development
+The process of developing using the project.
+
+![sequence_development.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_development.png)
+
+### Sequence Diagram - Deployment
+The process of deploying the local project to SAP CDC.
+
+![sequence_deployment.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_deployment.png)
 
 # Features
 There are two kind of features: partner features, which executes on partner level and site features, which executes on site level.
@@ -563,14 +580,3 @@ The WebScreenSets class handles all the functionality regarding web screen sets.
 
 ##### EmailTemplates
 The EmailTemplates class handles all the functionality regarding email templates. Reads the email templates data files, displays the email templates and provides the email templates menu data.
-
-# Sequence Diagrams
-
-## Sequence Diagram - Setup
-![sequence_setup.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_setup.png)
-
-## Sequence Diagram - Usage/Development
-![sequence_development.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_development.png)
-
-## Sequence Diagram - Deployment
-![sequence_deployment.png](https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/wiki/assets/technical-documentation/architecture/sequence_deployment.png)
