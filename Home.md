@@ -1,7 +1,8 @@
-### Description
-- The Customer Data Cloud accelerator is local development environment for SAP Customer Data Cloud
-- Enables the use of all modern tools, including modern JavaScript and real source control
-- Provides code separation, enabling best practices, unit tests and quality checks
+The SAP Customer Data Cloud accelerator is local development environment for SAP Customer Data Cloud.
+
+It enables the use of all modern tools, including modern JavaScript and real source control. It provides code separation, enabling unit tests and quality checks.
+
+<a href="https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/screenshots/vscode.png"><img src="https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/screenshots/vscode.png" alt="VS Code screenshot" height="280"></a><a href="https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/screenshots/preview-screenset-1.png"><img src="https://github.com/SAP/sap-customer-data-cloud-accelerator/blob/main/docs/screenshots/preview-screenset-1.png" alt="Preview feature" height="280"></a>
 
 ### Current challenges
 
