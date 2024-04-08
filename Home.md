@@ -47,8 +47,10 @@ Custom scripts)
 - Provide tools for automatic code formatting (Prettier)
 - Local development with live preview (light-server)
 
-<img width="1680" alt="image-2023-6-21_18-9-20"
-    src="https://github.com/SAP/sap-customer-data-cloud-accelerator/assets/92848022/a67c0aed-e17f-4fb6-9c0a-d645963312af">
+<img width="1680" alt="image-2023-6-21_18-9-20" src="https://github.com/SAP/sap-customer-data-cloud-accelerator/assets/92848022/a67c0aed-e17f-4fb6-9c0a-d645963312af">
+<img width="1680" alt="image-2023-6-21_18-9-20" src="https://raw.githubusercontent.com/SAP/sap-customer-data-cloud-accelerator/main/docs/wiki/assets/technical-documentation/architecture/detailed_block_diagram.png">
+
+
 
 ### Recommendations
 - A large amount of SAP Customer Data Cloud projects developed by SAP have poor code quality with bad formatting.
