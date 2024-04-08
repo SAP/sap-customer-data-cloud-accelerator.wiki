@@ -47,10 +47,15 @@ Custom scripts)
 - Provide tools for automatic code formatting (Prettier)
 - Local development with live preview (light-server)
 
+### Architecture
+
+* [Technical Documentation](https://github.com/SAP/sap-customer-data-cloud-accelerator/wiki/Technical-Documentation#architecture)
+
+#### High-level Design
 <img width="1680" alt="image-2023-6-21_18-9-20" src="https://github.com/SAP/sap-customer-data-cloud-accelerator/assets/92848022/a67c0aed-e17f-4fb6-9c0a-d645963312af">
+
+#### Detailed Block Diagram
 <img width="1680" alt="image-2023-6-21_18-9-20" src="https://raw.githubusercontent.com/SAP/sap-customer-data-cloud-accelerator/main/docs/wiki/assets/technical-documentation/architecture/detailed_block_diagram.png">
-
-
 
 ### Recommendations
 - A large amount of SAP Customer Data Cloud projects developed by SAP have poor code quality with bad formatting.
@@ -59,8 +64,8 @@ Custom scripts)
 - For first release, involve customers that want to improve the code quality and organization
 
 
-More info about SAP Customer Data Cloud:
-<a class="external-link"
+### More info about SAP Customer Data Cloud
+- <a class="external-link"
     href="https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/2da86a02352940de9e0946bc7f1b4e53/4d83300f0ac949828f9604a8abb44065.html?locale=en-US&amp;state=DRAFT"
     rel="nofollow"
     style="text-align: left;">https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/2da86a02352940de9e0946bc7f1b4e53/4d83300f0ac949828f9604a8abb44065.html?locale=en-US&amp;state=DRAFT</a>
