@@ -582,3 +582,11 @@ The WebScreenSets class handles all the functionality regarding web screen sets.
 
 ##### EmailTemplates
 The EmailTemplates class handles all the functionality regarding email templates. Reads the email templates data files, displays the email templates and provides the email templates menu data.
+
+## Release
+To release a new version was decided that, as pre-requisite, the code should be committed on the main branch.
+
+To start the release process the user should open a terminal window, checkout the main branch and follow these steps:
+1. execute unit and e2e tests
+2. set the new version on package.json, package-lock.json
+3. npm publish
